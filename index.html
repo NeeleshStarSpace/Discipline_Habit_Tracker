@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discipline Habit Tracker</title>
+  <!-- Favicon (replace assets/icon.svg with your pasted image if desired) -->
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="topbar">
+      <div class="brand"><span class="logo-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="30" height="30" rx="8" fill="#070913" stroke="#1f2a46" stroke-width="2"/><rect x="5" y="9" width="6" height="6" rx="2" fill="#182d4d"/><rect x="13" y="9" width="6" height="6" rx="2" fill="#40c7d8"/><rect x="21" y="9" width="6" height="6" rx="2" fill="#182d4d"/><rect x="5" y="17" width="6" height="6" rx="2" fill="#40c7d8"/><rect x="13" y="17" width="6" height="6" rx="2" fill="#182d4d"/><rect x="21" y="17" width="6" height="6" rx="2" fill="#40c7d8"/><path d="M10 22L14 26L20 19" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>✨ Discipline Habit Tracker</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#progress">Progress</a>
+        <a href="#settings">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <button class="pill" id="loginBtn">Login</button>
+        <button class="pill secondary" id="registerBtn">Register</button>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">Become 1% Better Every Day</span>
+        <h1><span class="highlight-text">Discipline</span> Habits, Progress &amp; Momentum</h1>
+        <p>Build unbreakable habit chains with the modern <strong>Discipline Habit Tracker</strong>. Track daily progress, earn XP, unlock achievements, and master your habits with data-driven insights.</p>
+        <div class="hero-buttons">
+          <a class="button primary" href="#dashboard">Open Dashboard</a>
+          <button class="button secondary" id="themeToggle">Toggle Theme</button>
+        </div>
+      </div>
+      <div class="hero-card card stats-card">
+        <div class="stats-top">
+          <div>
+            <span>Today's Progress</span>
+            <strong id="todayPercentage">0%</strong>
+          </div>
+          <div class="progress-pill"><span id="todayCompleteCount">0</span>/<span id="todayGoalCount">0</span> habits</div>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><span>Current Streak</span><strong id="currentStreak">0 Days</strong></div>
+          <div class="meta-item"><span>Level</span><strong id="currentLevel">1</strong></div>
+          <div class="meta-item"><span>XP</span><strong id="currentXp">0</strong></div>
+        </div>
+        <div class="hero-footer">Stay consistent, build discipline, and keep the momentum going every day.</div>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="section dashboard-section">
+        <div class="section-header">
+          <div>
+            <h2><span class="highlight-text">Discipline</span> Dashboard</h2>
+            <p>Month: <span id="monthLabel"></span></p>
+          </div>
+          <div class="quick-stats">
+            <span><strong id="totalCompleted">0</strong> Completed</span>
+            <span><strong id="totalMissed">0</strong> Missed</span>
+            <span><strong id="perfectDays">0</strong> Perfect Days</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card habit-card">
+            <div class="card-title">
+              <div>
+              <h3>📅 Habit Calendar</h3>
+              <p>Track every day's discipline. Tap cells to mark done ✓, missed ✗, or perfect ⭐</p>
+              </div>
+              <div class="legend">
+                <span><span class="legend-box blank"></span>Empty</span>
+                <span><span class="legend-box done"></span>Completed</span>
+                <span><span class="legend-box missed"></span>Missed</span>
+                <span><span class="legend-box perfect"></span>Perfect Day</span>
+              </div>
+            </div>
+            <div class="grid-container" id="habitGrid"></div>
+          </div>
+
+          <div class="card analytics-card">
+            <div class="mini-panel">
+              <div class="analytics-panel">
+                <h4>📊 Daily Completion</h4>
+                <div class="ring-chart" id="dailyCompletionChart">
+                  <div class="ring-value"><span id="dailyRate">0%</span></div>
+                </div>
+              </div>
+              <div class="analytics-panel">
+                <h4>📈 Weekly Progress</h4>
+                <div class="bar-chart" id="weeklyChart"></div>
+              </div>
+            </div>
+            <div class="mini-panel">
+              <div class="analytics-panel">
+                <h4>📉 Monthly Breakdown</h4>
+                <div class="month-bars" id="monthlyChart"></div>
+              </div>
+              <div class="analytics-panel heatmap-panel">
+                <h4>🔥 Heatmap</h4>
+                <div class="heatmap" id="heatmap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="section progress-section">
+        <div class="section-header">
+          <div>
+            <h2>⏰ Weekly Progress Graphs</h2>
+            <p>Visual tracking of your discipline journey. Build weekly momentum and maintain your streaks.</p>
+          </div>
+        </div>
+        <div class="progress-grid">
+          <div class="progress-card">
+            <h4>Week 1</h4>
+            <div class="donut-chart" id="weekDonut1"></div>
+            <strong id="weekLabel1">0%</strong>
+          </div>
+          <div class="progress-card">
+            <h4>Week 2</h4>
+            <div class="donut-chart" id="weekDonut2"></div>
+            <strong id="weekLabel2">0%</strong>
+          </div>
+          <div class="progress-card">
+            <h4>Week 3</h4>
+            <div class="donut-chart" id="weekDonut3"></div>
+            <strong id="weekLabel3">0%</strong>
+          </div>
+          <div class="progress-card">
+            <h4>Week 4</h4>
+            <div class="donut-chart" id="weekDonut4"></div>
+            <strong id="weekLabel4">0%</strong>
+          </div>
+          <div class="progress-card total-card">
+            <h4>Monthly Completion</h4>
+            <div class="donut-chart total-donut" id="monthlyDonut"></div>
+            <strong id="totalPercent">0%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section settings-section" id="settings">
+        <div class="card settings-card">
+          <div class="card-title">
+            <div>
+              <h3>Settings</h3>
+              <p>Customize habits, theme, reminders, and tracker behavior from inside the app.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-panel">
+              <h4>Habit manager</h4>
+              <div class="habit-settings-list" id="habitSettingsList"></div>
+              <div class="habit-form">
+                <div class="input-group">
+                  <label for="newHabitName">Habit name</label>
+                  <input id="newHabitName" type="text" placeholder="New habit name">
+                </div>
+                <div class="input-group">
+                  <label for="newHabitXp">XP value</label>
+                  <input id="newHabitXp" type="number" min="1" value="10">
+                </div>
+                <button class="button primary" id="addHabitBtn">Add Habit</button>
+              </div>
+            </div>
+            <div class="settings-panel">
+              <h4>Tracker settings</h4>
+              <div class="settings-item">
+                <span>Theme</span>
+                <div class="theme-selector">
+                  <select id="themeSelect">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="forest">Forest</option>
+                    <option value="spreadsheet">Spreadsheet</option>
+                    <option value="galaxy">Galaxy</option>
+                  </select>
+                  <button class="button secondary" id="themeToggleSettings">Cycle</button>
+                </div>
+              </div>
+              <div class="settings-panel">
+                <h4>🖼 Background</h4>
+
+                 <label>Select Wallpaper</label>
+
+                 <select id="wallpaperSelect">
+                   <option value="default">Default</option>
+                   <option value="space">🌌 Space</option>
+                   <option value="galaxy">✨ Galaxy</option>
+                   <option value="forest">🌲 Forest</option>
+                   <option value="ocean">🌊 Ocean</option>
+                   <option value="sunset">🌅 Sunset</option>
+                 </select>
+
+               <br><br>
+
+               <label>Upload Custom Wallpaper</label>
+
+               <input
+                  type="file"
+                  id="customWallpaper"
+                  accept="image/*">
+              </div>
+              <div class="settings-item audio-setting">
+                <span>Focus Sound</span>
+                <div class="audio-controls">
+                  <button class="button secondary" id="audioToggleBtn">Play</button>
+                  <select id="audioTrackSelect">
+                    <option value="assets/focus-slowed-reverb_4ttCfi9S.mp3">Focus Slow Reverb</option>
+                    <option value="assets/FOCUS (Slowed & Reverb).mp3">Focus Slowed & Reverb</option>
+                  </select>
+                  <input id="audioVolume" type="range" min="0" max="1" step="0.05" value="0.35">
+                  <label class="audio-mute"><input id="audioMuted" type="checkbox"> Mute</label>
+                </div>
+              </div>
+              <div class="audio-status" id="audioStatus">Stopped</div>
+              <audio id="focusAudio" loop preload="auto">
+                <source src="assets/focus-slowed-reverb_4ttCfi9S.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stats-section">
+        <div class="stat-cards">
+          <div class="card stat-card">
+            <h4>Best Habit</h4>
+            <strong id="bestHabit">—</strong>
+          </div>
+          <div class="card stat-card">
+            <h4>Worst Habit</h4>
+            <strong id="worstHabit">—</strong>
+          </div>
+          <div class="card stat-card">
+            <h4>Longest Streak</h4>
+            <strong id="longestStreak">0 Days</strong>
+          </div>
+          <div class="card stat-card">
+            <h4>Total XP</h4>
+            <strong id="totalXp">0</strong>
+          </div>
+          <div class="card stat-card">
+            <h4>Average Completion</h4>
+            <strong id="avgCompletion">0%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section support-section">
+        <div class="card feature-card">
+          <h3>🏆 XP & Levels</h3>
+          <p>Complete habits to earn XP and advance through levels.</p>
+          <div class="level-list" id="levelList"></div>
+        </div>
+      </section>
+
+      <section class="section misc-section">
+        <div class="card feature-card">
+          <h3>🎖 Achievements</h3>
+          <ul class="achievement-list" id="achievementList"></ul>
+        </div>
+        <!-- Notes removed -->
+      </section>
+      <footer class="site-footer">Built to help you build discipline, track progress, and keep momentum. <a href="#home">Back to top</a></footer>
+
+      <!-- Bottom section removed: Reminders, Calendar, Notes and related UI removed as requested -->
+      <section class="section bottom-section" style="display:none"></section>
+    </main>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
